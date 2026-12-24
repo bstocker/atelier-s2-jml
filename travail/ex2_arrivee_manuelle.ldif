@@ -1,0 +1,39 @@
+# ============================================================================
+# Exercice 2 : créer un compte à la main (≈ 20 min)
+# ----------------------------------------------------------------------------
+# Élodie Vernier arrive aujourd'hui comme préparatrice à l'entrepôt ENT-05.
+#   matricule A00400 · métier preparateur · responsable Fatou Diallo (fdiallo)
+#
+# 1. Remplacez les ... ci-dessous. L'uid suit la règle : initiale du prénom + nom,
+#    en minuscules et sans accent.
+# 2. Envoyez le fichier à l'annuaire (commande dans le README, exercice 2).
+# 3. Vérifiez avec : make check EX=2
+#
+# Format LDIF : une ligne vide sépare deux opérations. Pas d'accent hors commentaires.
+# ============================================================================
+
+# --- Opération 1 : la fiche de la personne
+dn: uid=...,ou=Personnes,dc=alcyon,dc=example
+changetype: add
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ...
+cn: Elodie Vernier
+givenName: Elodie
+sn: Vernier
+mail: ...@alcyon.example
+employeeNumber: ...
+employeeType: salarie
+title: ...
+departmentNumber: ENT-05
+manager: uid=...,ou=Personnes,dc=alcyon,dc=example
+
+# --- Opération 2 : un premier droit, la messagerie
+dn: cn=GRP-M365,ou=Groupes,dc=alcyon,dc=example
+changetype: modify
+add: member
+member: uid=...,ou=Personnes,dc=alcyon,dc=example
+
+# --- Opérations 3, 4 et 5 : ajoutez les autres droits prévus par la matrice
+#     (donnees/matrice-roles.yaml : socle salarie + métier + site)
+

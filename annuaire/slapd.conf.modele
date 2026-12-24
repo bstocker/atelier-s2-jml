@@ -1,0 +1,42 @@
+# Configuration OpenLDAP de l'atelier (générée par outils/serveur.py)
+include /etc/ldap/schema/core.schema
+include /etc/ldap/schema/cosine.schema
+include /etc/ldap/schema/inetorgperson.schema
+include @RACINE@/annuaire/alcyon.schema
+
+modulepath /usr/lib/ldap
+moduleload back_mdb
+moduleload memberof
+moduleload refint
+moduleload ppolicy
+
+pidfile  @DOSSIER@/slapd.pid
+argsfile @DOSSIER@/slapd.args
+
+database mdb
+suffix    "dc=alcyon,dc=example"
+rootdn    "cn=admin,dc=alcyon,dc=example"
+rootpw    alcyon-demo
+directory @DOSSIER@/donnees
+dbnosync
+index objectClass,uid,employeeNumber,member eq
+
+# memberOf est calculé par le serveur ; les liens suivent un compte déplacé
+overlay memberof
+memberof-refint TRUE
+overlay refint
+refint_attributes member manager
+refint_nothing "cn=admin,dc=alcyon,dc=example"
+
+# Politique de mots de passe : permet de verrouiller un compte
+overlay ppolicy
+ppolicy_default "cn=defaut,ou=Politiques,dc=alcyon,dc=example"
+ppolicy_hash_cleartext
+ppolicy_use_lockout
+
+access to attrs=userPassword
+  by self write
+  by anonymous auth
+  by * none
+access to *
+  by * read

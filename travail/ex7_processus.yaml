@@ -1,0 +1,77 @@
+# ============================================================================
+# Exercice 7 : le processus JML et les identités en magasin (≈ 25 min)
+# ----------------------------------------------------------------------------
+# Plus de code : vous écrivez la règle du jeu. `make processus` en fait votre
+# livrable fil rouge n° 2 : livrables/processus-jml.md
+# Vérifiez avec : make check EX=7
+#
+# Champs du processus :
+#   source       qui fait autorité ? SIRH, contrat ou adherent
+#   declencheur  l'événement qui lance le processus (phrase libre)
+#   responsable  un rôle : manager, RH, sponsor, adhérent, équipe IAM...
+#   delai_heures délai maximal après l'événement, en heures (0 = le jour même)
+#   actions      au moins 2, par exemple ["créer le compte", "donner les droits du métier"]
+#   preuve       ce qu'on montrera à l'auditeur (journal, ticket, export...)
+# ============================================================================
+
+processus:
+  arrivee:                  # donné en exemple
+    source: SIRH
+    declencheur: "Contrat signé et saisi par les RH, date d'effet atteinte"
+    responsable: "RH, puis équipe IAM"
+    delai_heures: 0
+    actions: ["créer le compte avec son matricule", "donner le socle, les droits du métier et du site"]
+    preuve: "Journal du script et ligne de l'export RH"
+  mutation:
+    source: ""
+    declencheur: ""
+    responsable: ""
+    delai_heures: null
+    actions: []
+    preuve: ""
+  depart:
+    source: ""
+    declencheur: ""
+    responsable: ""
+    delai_heures: null
+    actions: []
+    preuve: ""
+  fin_mission_prestataire:
+    source: ""
+    declencheur: ""
+    responsable: ""
+    delai_heures: null
+    actions: []
+    preuve: ""
+
+# Les salariés des magasins travaillent pour l'adhérent, une entreprise distincte :
+# ils ne sont PAS dans le SIRH du groupement (lisez docs/magasins.md).
+# Pour chaque cas :
+#   compte          nominatif, partage ou federe (l'identité est gérée par l'adhérent)
+#   source          contrat ou adherent
+#   connexion       comment la personne se connecte (badge, code PIN, passkey...)
+#   duree_max_jours durée de vie du compte sans renouvellement (entier), ou null
+#   si_depart       ce qui se passe quand la personne s'en va
+#   tracabilite     comment savoir QUI a fait l'opération
+magasins:
+  saisonnier:               # étudiante en caisse, 6 semaines l'été, revient chaque année
+    compte: ""
+    source: ""
+    connexion: ""
+    duree_max_jours: null
+    si_depart: ""
+    tracabilite: ""
+  poste_partage:            # la caisse n° 3, utilisée par 5 personnes dans la journée
+    compte: ""
+    source: ""
+    connexion: ""
+    duree_max_jours: null
+    si_depart: ""
+    tracabilite: ""
+  adherent:                 # le chef d'entreprise, propriétaire du magasin
+    compte: ""
+    source: ""
+    connexion: ""
+    duree_max_jours: null
+    si_depart: ""
+    tracabilite: ""

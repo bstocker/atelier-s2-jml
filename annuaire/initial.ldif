@@ -1,0 +1,687 @@
+# État initial de l'annuaire (jeudi 14 janvier 2027, matin). Données fictives.
+# Les valeurs accentuées sont encodées en base64 (« :: »), comme l'exige le format LDIF.
+
+dn: dc=alcyon,dc=example
+objectClass: dcObject
+objectClass: organization
+dc: alcyon
+o: Groupement Alcyon
+
+dn: ou=Personnes,dc=alcyon,dc=example
+objectClass: organizationalUnit
+ou: Personnes
+description:: U2FsYXJpw6lzIGNvbm51cyBkdSBTSVJI
+
+dn: ou=Prestataires,dc=alcyon,dc=example
+objectClass: organizationalUnit
+ou: Prestataires
+description:: SW50ZXJ2ZW5hbnRzIGRlcyBzb2Npw6l0w6lzIHByZXN0YXRhaXJlcw==
+
+dn: ou=Magasins,dc=alcyon,dc=example
+objectClass: organizationalUnit
+ou: Magasins
+description: Comptes des points de vente
+
+dn: ou=Services,dc=alcyon,dc=example
+objectClass: organizationalUnit
+ou: Services
+description: Comptes techniques et de service
+
+dn: ou=Desactives,dc=alcyon,dc=example
+objectClass: organizationalUnit
+ou: Desactives
+description:: Q29tcHRlcyBkw6lzYWN0aXbDqXMsIGNvbnNlcnbDqXMgcG91ciBsYSB0cmHDp2FiaWxpdMOp
+
+dn: ou=Groupes,dc=alcyon,dc=example
+objectClass: organizationalUnit
+ou: Groupes
+description: Groupes de droits
+
+dn: ou=Politiques,dc=alcyon,dc=example
+objectClass: organizationalUnit
+ou: Politiques
+description: Politiques de mots de passe
+
+dn: cn=defaut,ou=Politiques,dc=alcyon,dc=example
+objectClass: device
+objectClass: pwdPolicy
+cn: defaut
+pwdAttribute: userPassword
+pwdLockout: TRUE
+pwdMaxFailure: 10
+
+dn: uid=cmoreau,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: cmoreau
+cn: Claire Moreau
+sn: Moreau
+givenName: Claire
+mail: cmoreau@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00101
+employeeType: salarie
+title: directeur-financier
+departmentNumber: SIEGE
+
+dn: uid=pgarnier,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: pgarnier
+cn: Paul Garnier
+sn: Garnier
+givenName: Paul
+mail: pgarnier@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00102
+employeeType: salarie
+title: responsable-comptable
+departmentNumber: SIEGE
+manager: uid=cmoreau,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=ilefort,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ilefort
+cn:: SW7DqHMgTGVmb3J0
+sn: Lefort
+givenName:: SW7DqHM=
+mail: ilefort@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00103
+employeeType: salarie
+title: comptable-fournisseurs
+departmentNumber: SIEGE
+manager: uid=pgarnier,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=hmarchand,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: hmarchand
+cn: Hugo Marchand
+sn: Marchand
+givenName: Hugo
+mail: hmarchand@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00104
+employeeType: salarie
+title: comptable-fournisseurs
+departmentNumber: SIEGE
+manager: uid=pgarnier,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=spetit,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: spetit
+cn: Sonia Petit
+sn: Petit
+givenName: Sonia
+mail: spetit@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00105
+employeeType: salarie
+title: tresorier
+departmentNumber: SIEGE
+manager: uid=cmoreau,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=mdelattre,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: mdelattre
+cn: Marc Delattre
+sn: Delattre
+givenName: Marc
+mail: mdelattre@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00106
+employeeType: salarie
+title: responsable-achats
+departmentNumber: SIEGE
+
+dn: uid=lfontaine,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: lfontaine
+cn:: TMOpYSBGb250YWluZQ==
+sn: Fontaine
+givenName:: TMOpYQ==
+mail: lfontaine@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00107
+employeeType: salarie
+title: acheteur
+departmentNumber: SIEGE
+manager: uid=mdelattre,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=kbenali,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: kbenali
+cn: Karim Benali
+sn: Benali
+givenName: Karim
+mail: kbenali@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00108
+employeeType: salarie
+title: acheteur
+departmentNumber: SIEGE
+manager: uid=mdelattre,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: jroussel
+cn: Julie Roussel
+sn: Roussel
+givenName: Julie
+mail: jroussel@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00109
+employeeType: salarie
+title: responsable-infrastructure
+departmentNumber: SIEGE
+
+dn: uid=tcolin,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: tcolin
+cn: Thierry Colin
+sn: Colin
+givenName: Thierry
+mail: tcolin@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00110
+employeeType: salarie
+title: admin-systeme
+departmentNumber: SIEGE
+manager: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=ncherif,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ncherif
+cn: Nadia Cherif
+sn: Cherif
+givenName: Nadia
+mail: ncherif@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00111
+employeeType: salarie
+title: admin-systeme
+departmentNumber: SIEGE
+manager: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=bvasseur,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: bvasseur
+cn: Bruno Vasseur
+sn: Vasseur
+givenName: Bruno
+mail: bvasseur@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00112
+employeeType: salarie
+title: responsable-applicatif
+departmentNumber: SIEGE
+manager: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=oprigent,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: oprigent
+cn: Olivier Prigent
+sn: Prigent
+givenName: Olivier
+mail: oprigent@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00201
+employeeType: salarie
+title: responsable-entrepot
+departmentNumber: ENT-05
+
+dn: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: fdiallo
+cn: Fatou Diallo
+sn: Diallo
+givenName: Fatou
+mail: fdiallo@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00202
+employeeType: salarie
+title: chef-equipe-entrepot
+departmentNumber: ENT-05
+manager: uid=oprigent,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=ylegoff,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ylegoff
+cn: Yann Le Goff
+sn: Le Goff
+givenName: Yann
+mail: ylegoff@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00203
+employeeType: salarie
+title: preparateur
+departmentNumber: ENT-05
+manager: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=mdupuis,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: mdupuis
+cn:: TcOpbGFuaWUgRHVwdWlz
+sn: Dupuis
+givenName:: TcOpbGFuaWU=
+mail: mdupuis@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00204
+employeeType: salarie
+title: preparateur
+departmentNumber: ENT-05
+manager: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=shaddad,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: shaddad
+cn: Sofiane Haddad
+sn: Haddad
+givenName: Sofiane
+mail: shaddad@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00205
+employeeType: salarie
+title: preparateur
+departmentNumber: ENT-05
+manager: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=hcarpentier,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: hcarpentier
+cn:: SMOpbMOobmUgQ2FycGVudGllcg==
+sn: Carpentier
+givenName:: SMOpbMOobmU=
+mail: hcarpentier@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00301
+employeeType: salarie
+title: responsable-entrepot
+departmentNumber: ENT-09
+
+dn: uid=drobin,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: drobin
+cn: Denis Robin
+sn: Robin
+givenName: Denis
+mail: drobin@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00302
+employeeType: salarie
+title: chef-equipe-entrepot
+departmentNumber: ENT-09
+manager: uid=hcarpentier,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=atraore,ou=Personnes,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: atraore
+cn:: QcOvY2hhIFRyYW9yw6k=
+sn:: VHJhb3LDqQ==
+givenName:: QcOvY2hh
+mail: atraore@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: A00303
+employeeType: salarie
+title: preparateur
+departmentNumber: ENT-09
+manager: uid=drobin,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=ext-nkeller,ou=Prestataires,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ext-nkeller
+cn: Nora Keller
+sn: Keller
+givenName: Nora
+mail: ext-nkeller@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: P-0007
+employeeType: prestataire
+title: tma-sap
+o: Kappa TMA
+manager: uid=bvasseur,ou=Personnes,dc=alcyon,dc=example
+alcyonDateFin: 2027-06-30
+
+dn: uid=ext-vblanc,ou=Prestataires,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ext-vblanc
+cn: Victor Blanc
+sn: Blanc
+givenName: Victor
+mail: ext-vblanc@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: P-0011
+employeeType: prestataire
+title: infogerance-serveurs
+o:: T3JiaXMgSW5mb2fDqXJhbmNl
+manager: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+alcyonDateFin: 2027-03-31
+
+dn: uid=ext-srenard,ou=Prestataires,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ext-srenard
+cn: Sarah Renard
+sn: Renard
+givenName: Sarah
+mail: ext-srenard@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: P-0012
+employeeType: prestataire
+title: infogerance-serveurs
+o:: T3JiaXMgSW5mb2fDqXJhbmNl
+manager: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+alcyonDateFin: 2026-12-31
+
+dn: uid=ext-dmasson,ou=Prestataires,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ext-dmasson
+cn: David Masson
+sn: Masson
+givenName: David
+mail: ext-dmasson@alcyon.example
+userPassword: Demo-2027!
+employeeNumber: P-0015
+employeeType: prestataire
+title: transport-wms
+o: Logivia
+manager: uid=oprigent,ou=Personnes,dc=alcyon,dc=example
+alcyonDateFin: 2027-01-14
+
+dn: uid=adm-orbis-jlemaire,ou=Prestataires,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: adm-orbis-jlemaire
+cn: Julien Lemaire
+sn: Lemaire
+givenName: Julien
+mail: adm-orbis-jlemaire@alcyon.example
+userPassword: Demo-2027!
+employeeType: prestataire
+title: infogerance-serveurs
+o:: T3JiaXMgSW5mb2fDqXJhbmNl
+
+dn: uid=ext-caissio,ou=Prestataires,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: ext-caissio
+cn: Support Caissio
+sn: Caissio
+givenName: Support
+mail: ext-caissio@alcyon.example
+userPassword: Demo-2027!
+employeeType: prestataire
+title: telemaintenance-caisses
+o: Caissio
+
+dn: uid=mag0417-caisse,ou=Magasins,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: mag0417-caisse
+cn:  Caisse magasin 0417
+sn: Caisse magasin 0417
+mail: mag0417-caisse@alcyon.example
+userPassword: Demo-2027!
+employeeType: partage
+title: poste-caisse
+departmentNumber: MAG-0417
+
+dn: uid=mag1203-caisse,ou=Magasins,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: mag1203-caisse
+cn:  Caisse magasin 1203
+sn: Caisse magasin 1203
+mail: mag1203-caisse@alcyon.example
+userPassword: Demo-2027!
+employeeType: partage
+title: poste-caisse
+departmentNumber: MAG-1203
+
+dn: uid=svc-ebics,ou=Services,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: svc-ebics
+cn:  svc-ebics
+sn: svc-ebics
+mail: svc-ebics@alcyon.example
+userPassword: Demo-2027!
+employeeType: service
+title: flux-bancaire
+manager: uid=spetit,ou=Personnes,dc=alcyon,dc=example
+
+dn: uid=svc-sauvegarde2,ou=Services,dc=alcyon,dc=example
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: svc-sauvegarde2
+cn:  svc-sauvegarde2
+sn: svc-sauvegarde2
+mail: svc-sauvegarde2@alcyon.example
+userPassword: Demo-2027!
+employeeType: service
+
+dn: cn=GRP-M365,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-M365
+description: Messagerie et bureautique
+member: cn=admin,dc=alcyon,dc=example
+member: uid=cmoreau,ou=Personnes,dc=alcyon,dc=example
+member: uid=pgarnier,ou=Personnes,dc=alcyon,dc=example
+member: uid=ilefort,ou=Personnes,dc=alcyon,dc=example
+member: uid=hmarchand,ou=Personnes,dc=alcyon,dc=example
+member: uid=spetit,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdelattre,ou=Personnes,dc=alcyon,dc=example
+member: uid=lfontaine,ou=Personnes,dc=alcyon,dc=example
+member: uid=kbenali,ou=Personnes,dc=alcyon,dc=example
+member: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+member: uid=tcolin,ou=Personnes,dc=alcyon,dc=example
+member: uid=ncherif,ou=Personnes,dc=alcyon,dc=example
+member: uid=bvasseur,ou=Personnes,dc=alcyon,dc=example
+member: uid=oprigent,ou=Personnes,dc=alcyon,dc=example
+member: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+member: uid=ylegoff,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdupuis,ou=Personnes,dc=alcyon,dc=example
+member: uid=shaddad,ou=Personnes,dc=alcyon,dc=example
+member: uid=hcarpentier,ou=Personnes,dc=alcyon,dc=example
+member: uid=drobin,ou=Personnes,dc=alcyon,dc=example
+member: uid=atraore,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-INTRANET,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-INTRANET
+description: Portail intranet du groupement
+member: cn=admin,dc=alcyon,dc=example
+member: uid=cmoreau,ou=Personnes,dc=alcyon,dc=example
+member: uid=pgarnier,ou=Personnes,dc=alcyon,dc=example
+member: uid=ilefort,ou=Personnes,dc=alcyon,dc=example
+member: uid=hmarchand,ou=Personnes,dc=alcyon,dc=example
+member: uid=spetit,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdelattre,ou=Personnes,dc=alcyon,dc=example
+member: uid=lfontaine,ou=Personnes,dc=alcyon,dc=example
+member: uid=kbenali,ou=Personnes,dc=alcyon,dc=example
+member: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+member: uid=tcolin,ou=Personnes,dc=alcyon,dc=example
+member: uid=ncherif,ou=Personnes,dc=alcyon,dc=example
+member: uid=bvasseur,ou=Personnes,dc=alcyon,dc=example
+member: uid=oprigent,ou=Personnes,dc=alcyon,dc=example
+member: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+member: uid=ylegoff,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdupuis,ou=Personnes,dc=alcyon,dc=example
+member: uid=shaddad,ou=Personnes,dc=alcyon,dc=example
+member: uid=hcarpentier,ou=Personnes,dc=alcyon,dc=example
+member: uid=drobin,ou=Personnes,dc=alcyon,dc=example
+member: uid=atraore,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-VPN-PRESTA,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-VPN-PRESTA
+description:: QWNjw6hzIGRpc3RhbnQgZGVzIHByZXN0YXRhaXJlcw==
+member: cn=admin,dc=alcyon,dc=example
+member: uid=ext-nkeller,ou=Prestataires,dc=alcyon,dc=example
+member: uid=ext-vblanc,ou=Prestataires,dc=alcyon,dc=example
+member: uid=ext-srenard,ou=Prestataires,dc=alcyon,dc=example
+member: uid=ext-dmasson,ou=Prestataires,dc=alcyon,dc=example
+member: uid=adm-orbis-jlemaire,ou=Prestataires,dc=alcyon,dc=example
+member: uid=ext-caissio,ou=Prestataires,dc=alcyon,dc=example
+
+dn: cn=GRP-SAP-CONSULTATION,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-SAP-CONSULTATION
+description: SAP : consultation
+member: cn=admin,dc=alcyon,dc=example
+member: uid=cmoreau,ou=Personnes,dc=alcyon,dc=example
+member: uid=pgarnier,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdelattre,ou=Personnes,dc=alcyon,dc=example
+member: uid=bvasseur,ou=Personnes,dc=alcyon,dc=example
+member: uid=ext-nkeller,ou=Prestataires,dc=alcyon,dc=example
+
+dn: cn=GRP-SAP-ACHATS,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-SAP-ACHATS
+description:: U0FQIDogY29tbWFuZGVzIGV0IHLDqWbDqXJlbnRpZWwgZm91cm5pc3NldXJz
+member: cn=admin,dc=alcyon,dc=example
+member: uid=mdelattre,ou=Personnes,dc=alcyon,dc=example
+member: uid=lfontaine,ou=Personnes,dc=alcyon,dc=example
+member: uid=kbenali,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-SAP-FACTURES,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-SAP-FACTURES
+description: SAP : saisie des factures fournisseurs
+member: cn=admin,dc=alcyon,dc=example
+member: uid=pgarnier,ou=Personnes,dc=alcyon,dc=example
+member: uid=ilefort,ou=Personnes,dc=alcyon,dc=example
+member: uid=hmarchand,ou=Personnes,dc=alcyon,dc=example
+member: uid=kbenali,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-SAP-PAIEMENTS,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-SAP-PAIEMENTS
+description: SAP : lancement des paiements
+member: cn=admin,dc=alcyon,dc=example
+member: uid=spetit,ou=Personnes,dc=alcyon,dc=example
+member: uid=kbenali,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-BANQUE,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-BANQUE
+description:: RMOpcMO0dCBkZXMgdmlyZW1lbnRzIHN1ciBQQVNTRVJFTExFLUJBTlFVRQ==
+member: cn=admin,dc=alcyon,dc=example
+member: uid=spetit,ou=Personnes,dc=alcyon,dc=example
+member: uid=svc-ebics,ou=Services,dc=alcyon,dc=example
+
+dn: cn=GRP-WMS,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-WMS
+description:: V01TIDogcHLDqXBhcmF0aW9uIGV0IGV4cMOpZGl0aW9u
+member: cn=admin,dc=alcyon,dc=example
+member: uid=oprigent,ou=Personnes,dc=alcyon,dc=example
+member: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+member: uid=ylegoff,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdupuis,ou=Personnes,dc=alcyon,dc=example
+member: uid=shaddad,ou=Personnes,dc=alcyon,dc=example
+member: uid=hcarpentier,ou=Personnes,dc=alcyon,dc=example
+member: uid=drobin,ou=Personnes,dc=alcyon,dc=example
+member: uid=atraore,ou=Personnes,dc=alcyon,dc=example
+member: uid=ext-dmasson,ou=Prestataires,dc=alcyon,dc=example
+
+dn: cn=GRP-WMS-ENCADREMENT,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-WMS-ENCADREMENT
+description: WMS : corrections de stock et statistiques
+member: cn=admin,dc=alcyon,dc=example
+member: uid=oprigent,ou=Personnes,dc=alcyon,dc=example
+member: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdupuis,ou=Personnes,dc=alcyon,dc=example
+member: uid=hcarpentier,ou=Personnes,dc=alcyon,dc=example
+member: uid=drobin,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-CAISSE,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-CAISSE
+description: Logiciel de caisse
+member: cn=admin,dc=alcyon,dc=example
+member: uid=ext-caissio,ou=Prestataires,dc=alcyon,dc=example
+member: uid=mag0417-caisse,ou=Magasins,dc=alcyon,dc=example
+member: uid=mag1203-caisse,ou=Magasins,dc=alcyon,dc=example
+
+dn: cn=GRP-SUPERVISION,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-SUPERVISION
+description: Consoles de supervision
+member: cn=admin,dc=alcyon,dc=example
+member: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+member: uid=tcolin,ou=Personnes,dc=alcyon,dc=example
+member: uid=ncherif,ou=Personnes,dc=alcyon,dc=example
+member: uid=bvasseur,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-ADMIN-SERVEURS,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-ADMIN-SERVEURS
+description: Administration des serveurs Windows et Linux
+member: cn=admin,dc=alcyon,dc=example
+member: uid=tcolin,ou=Personnes,dc=alcyon,dc=example
+member: uid=ncherif,ou=Personnes,dc=alcyon,dc=example
+member: uid=ext-vblanc,ou=Prestataires,dc=alcyon,dc=example
+member: uid=ext-srenard,ou=Prestataires,dc=alcyon,dc=example
+member: uid=adm-orbis-jlemaire,ou=Prestataires,dc=alcyon,dc=example
+member: uid=svc-sauvegarde2,ou=Services,dc=alcyon,dc=example
+
+dn: cn=GRP-SITE-SIEGE,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-SITE-SIEGE
+description:: UmVzc291cmNlcyBkdSBzacOoZ2UgKFdpLUZpLCBwYXJ0YWdlcywgaW1wcmltYW50ZXMp
+member: cn=admin,dc=alcyon,dc=example
+member: uid=cmoreau,ou=Personnes,dc=alcyon,dc=example
+member: uid=pgarnier,ou=Personnes,dc=alcyon,dc=example
+member: uid=ilefort,ou=Personnes,dc=alcyon,dc=example
+member: uid=hmarchand,ou=Personnes,dc=alcyon,dc=example
+member: uid=spetit,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdelattre,ou=Personnes,dc=alcyon,dc=example
+member: uid=lfontaine,ou=Personnes,dc=alcyon,dc=example
+member: uid=kbenali,ou=Personnes,dc=alcyon,dc=example
+member: uid=jroussel,ou=Personnes,dc=alcyon,dc=example
+member: uid=tcolin,ou=Personnes,dc=alcyon,dc=example
+member: uid=ncherif,ou=Personnes,dc=alcyon,dc=example
+member: uid=bvasseur,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-SITE-ENT05,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-SITE-ENT05
+description:: UmVzc291cmNlcyBkZSBsJ2VudHJlcMO0dCAwNQ==
+member: cn=admin,dc=alcyon,dc=example
+member: uid=oprigent,ou=Personnes,dc=alcyon,dc=example
+member: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+member: uid=ylegoff,ou=Personnes,dc=alcyon,dc=example
+member: uid=mdupuis,ou=Personnes,dc=alcyon,dc=example
+member: uid=shaddad,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-SITE-ENT09,ou=Groupes,dc=alcyon,dc=example
+objectClass: groupOfNames
+cn: GRP-SITE-ENT09
+description:: UmVzc291cmNlcyBkZSBsJ2VudHJlcMO0dCAwOQ==
+member: cn=admin,dc=alcyon,dc=example
+member: uid=hcarpentier,ou=Personnes,dc=alcyon,dc=example
+member: uid=drobin,ou=Personnes,dc=alcyon,dc=example
+member: uid=atraore,ou=Personnes,dc=alcyon,dc=example

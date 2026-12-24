@@ -1,0 +1,53 @@
+# Solution de référence de l'exercice 7 (d'autres réponses sont acceptables)
+processus:
+  arrivee:
+    source: SIRH
+    declencheur: "Contrat signé et saisi par les RH, date d'effet atteinte"
+    responsable: "RH, puis équipe IAM"
+    delai_heures: 0
+    actions: ["créer le compte avec son matricule", "donner le socle, les droits du métier et du site"]
+    preuve: "Journal du script et ligne de l'export RH"
+  mutation:
+    source: SIRH
+    declencheur: "Changement de métier, de site ou de responsable saisi par les RH"
+    responsable: "Nouveau manager, puis équipe IAM"
+    delai_heures: 24
+    actions: ["retirer les droits de l'ancien poste", "ajouter les droits du nouveau poste", "mettre la fiche à jour"]
+    preuve: "Journal du script : droits retirés et ajoutés"
+  depart:
+    source: SIRH
+    declencheur: "Date de sortie saisie par les RH ; appel direct à l'équipe IAM en cas de départ conflictuel"
+    responsable: "RH et manager, puis équipe IAM"
+    delai_heures: 4
+    actions: ["verrouiller le compte", "retirer tous les groupes", "déplacer dans Desactives", "récupérer le matériel et le badge"]
+    preuve: "Date de désactivation dans l'annuaire, comparée à la date de sortie RH"
+  fin_mission_prestataire:
+    source: contrat
+    declencheur: "Date de fin atteinte, ou fin anticipée signalée par le sponsor ou par la société"
+    responsable: "Sponsor interne"
+    delai_heures: 24
+    actions: ["désactiver le compte automatiquement à la date de fin", "prévenir le sponsor 30 jours avant"]
+    preuve: "Journal du script nocturne et liste des comptes sans date de fin"
+
+magasins:
+  saisonnier:
+    compte: nominatif
+    source: adherent
+    connexion: "Badge et code PIN à 4 chiffres sur la caisse, sans messagerie"
+    duree_max_jours: 60
+    si_depart: "Le compte expire seul à la fin du contrat ; il est réactivé l'été suivant, avec le même identifiant"
+    tracabilite: "Compte individuel : chaque ticket porte l'identifiant de la personne"
+  poste_partage:
+    compte: partage
+    source: adherent
+    connexion: "Session de la caisse ouverte en permanence, puis badge personnel pour prendre la caisse"
+    duree_max_jours: null
+    si_depart: "Badge de la personne désactivé ; secret du compte partagé renouvelé"
+    tracabilite: "Le badge enregistre qui tient la caisse, à quelle heure"
+  adherent:
+    compte: federe
+    source: contrat
+    connexion: "Passkey sur son téléphone, MFA obligatoire pour les fonctions de gestion"
+    duree_max_jours: null
+    si_depart: "Fin du contrat d'adhésion : fermeture de tous les comptes du magasin"
+    tracabilite: "Compte individuel, connexions journalisées par le fournisseur d'identité"

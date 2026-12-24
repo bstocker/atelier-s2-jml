@@ -1,0 +1,50 @@
+# Matrice d'habilitations d'Alcyon : qui reçoit quels droits, et pourquoi.
+#   socle   droits donnés à tous, selon le type d'identité
+#   metiers droits donnés par le MÉTIER : c'est du RBAC (contrôle d'accès par rôles)
+#   sites   droits donnés par l'attribut SITE : c'est une règle de type ABAC (par attributs)
+
+socle:
+  salarie: [GRP-M365, GRP-INTRANET]
+  prestataire: [GRP-VPN-PRESTA]
+
+metiers:
+  directeur-financier: [GRP-SAP-CONSULTATION]
+  responsable-comptable: [GRP-SAP-FACTURES, GRP-SAP-CONSULTATION]
+  comptable-fournisseurs: [GRP-SAP-FACTURES]
+  tresorier: [GRP-SAP-PAIEMENTS, GRP-BANQUE]
+  responsable-achats: [GRP-SAP-ACHATS, GRP-SAP-CONSULTATION]
+  acheteur: [GRP-SAP-ACHATS]
+  responsable-infrastructure: [GRP-SUPERVISION]
+  admin-systeme: [GRP-ADMIN-SERVEURS, GRP-SUPERVISION]
+  responsable-applicatif: [GRP-SAP-CONSULTATION, GRP-SUPERVISION]
+  responsable-entrepot: [GRP-WMS, GRP-WMS-ENCADREMENT]
+  chef-equipe-entrepot: [GRP-WMS, GRP-WMS-ENCADREMENT]
+  preparateur: [GRP-WMS]
+  # Missions des prestataires
+  infogerance-serveurs: [GRP-ADMIN-SERVEURS]
+  tma-sap: [GRP-SAP-CONSULTATION]
+  transport-wms: [GRP-WMS]
+  telemaintenance-caisses: [GRP-CAISSE]
+
+sites:
+  SIEGE: GRP-SITE-SIEGE
+  ENT-05: GRP-SITE-ENT05
+  ENT-09: GRP-SITE-ENT09
+
+groupes:
+  GRP-M365: "Messagerie et bureautique"
+  GRP-INTRANET: "Portail intranet du groupement"
+  GRP-VPN-PRESTA: "Accès distant des prestataires"
+  GRP-SAP-CONSULTATION: "SAP : consultation"
+  GRP-SAP-ACHATS: "SAP : commandes et référentiel fournisseurs"
+  GRP-SAP-FACTURES: "SAP : saisie des factures fournisseurs"
+  GRP-SAP-PAIEMENTS: "SAP : lancement des paiements"
+  GRP-BANQUE: "Dépôt des virements sur PASSERELLE-BANQUE"
+  GRP-WMS: "WMS : préparation et expédition"
+  GRP-WMS-ENCADREMENT: "WMS : corrections de stock et statistiques"
+  GRP-CAISSE: "Logiciel de caisse"
+  GRP-SUPERVISION: "Consoles de supervision"
+  GRP-ADMIN-SERVEURS: "Administration des serveurs Windows et Linux"
+  GRP-SITE-SIEGE: "Ressources du siège (Wi-Fi, partages, imprimantes)"
+  GRP-SITE-ENT05: "Ressources de l'entrepôt 05"
+  GRP-SITE-ENT09: "Ressources de l'entrepôt 09"

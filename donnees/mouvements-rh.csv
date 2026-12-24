@@ -1,0 +1,11 @@
+evenement;date_effet;matricule;prenom;nom;site;metier;manager;date_fin
+ARRIVEE;2027-01-11;A00401;Camille;Moreau;SIEGE;acheteur;A00106;
+ARRIVEE;2027-01-11;A00402;Éloïse;N'Guyen-Petit;SIEGE;comptable-fournisseurs;A00102;
+ARRIVEE;2027-01-13;A00403;Mathis;Robin;ENT-09;preparateur;A00302;2027-04-30
+ARRIVEE;2027-01-14;A00404;Chloé;Moreau;ENT-05;preparateur;A00202;
+ARRIVEE;2027-02-01;A00405;Samuel;Weber;SIEGE;admin-systeme;A00109;
+MUTATION;2027-01-04;A00103;Inès;Lefort;SIEGE;tresorier;A00101;
+MUTATION;2027-01-11;A00203;Yann;Le Goff;ENT-09;chef-equipe-entrepot;A00301;
+DEPART;2027-01-08;A00104;Hugo;Marchand;SIEGE;comptable-fournisseurs;A00102;
+DEPART;2027-01-12;A00110;Thierry;Colin;SIEGE;admin-systeme;A00109;
+DEPART;2027-01-29;A00107;Léa;Fontaine;SIEGE;acheteur;A00106;

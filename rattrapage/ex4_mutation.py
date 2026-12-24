@@ -1,0 +1,41 @@
+"""Exercice 4 : automatiser la mutation (Mover), ≈ 25 min.
+
+La personne garde son compte et son uid. Son métier, son site ou son responsable changent.
+Le piège : ajouter les nouveaux droits en oubliant de retirer les anciens.
+
+    rh = {"matricule": "A00103", "metier": "tresorier", "site": "SIEGE", "manager": "A00101", ...}
+
+Vérifiez avec : make check EX=4
+"""
+from annuaire import droits_attendus
+
+
+def mutation(annuaire, rh, matrice):
+    compte = annuaire.par_matricule(rh["matricule"])
+
+    # Étape 1. Si le matricule est inconnu, arrêter avec une erreur claire :
+    #          raise ValueError("message")
+    if compte is None:
+        raise ValueError(f"Mutation impossible : matricule {rh['matricule']} inconnu de l'annuaire")
+
+    actuels = compte.groupes
+    attendus = droits_attendus(rh["metier"], rh["site"], matrice)
+
+    # Étape 2. RETIRER d'abord les droits que le nouveau poste ne justifie plus.
+    #          Astuce : la différence de deux ensembles s'écrit  a - b
+    for groupe in actuels - attendus:
+        annuaire.retirer_groupe(compte, groupe)
+
+    # Étape 3. AJOUTER ensuite les droits qui manquent.
+    for groupe in attendus - actuels:
+        annuaire.ajouter_groupe(compte, groupe)
+
+    # Étape 4. Mettre la fiche à jour : title, departmentNumber et manager.
+    #          manager attend le dn du responsable, comme dans l'exercice 3.
+    responsable = annuaire.par_matricule(rh["manager"])
+    annuaire.modifier(compte, {
+        "title": rh["metier"],
+        "departmentNumber": rh["site"],
+        "manager": responsable.dn if responsable else "",
+    })
+    return compte

@@ -1,0 +1,33 @@
+# ============================================================================
+# Exercice 1 : explorer l'annuaire (≈ 15 min)
+# ----------------------------------------------------------------------------
+# Répondez en interrogeant l'annuaire dans le terminal. Les commandes sont dans
+# le README, exercice 1. Vérifiez avec : make check EX=1
+# Listes : crochets et virgules, par exemple [GRP-M365, GRP-WMS] ; vide : []
+# ============================================================================
+
+# Q1. Combien de comptes dans la branche ou=Personnes ?
+nb_personnes: null
+
+# Q2. Quel est le métier (attribut title) de l'utilisateur ncherif ?
+metier_ncherif: ""
+
+# Q3. Quel attribut relie un compte à la personne dans le SIRH ?
+#     (il ne change jamais, même si la personne change de nom ou de métier)
+attribut_lien_rh: ""
+
+# Q4. À quels groupes appartient kbenali ? Comparez avec la ligne « acheteur »
+#     de donnees/matrice-roles.yaml : quels groupes sont EN TROP ?
+groupes_en_trop_kbenali: []
+
+# Q5. Quels comptes de la branche ou=Prestataires n'ont PAS de date de fin
+#     (attribut alcyonDateFin) ? Donnez leurs uid.
+prestataires_sans_date_fin: []
+
+# Q6. Quels comptes de la branche ou=Services sont membres de GRP-ADMIN-SERVEURS ?
+services_administrateurs: []
+
+# Q7. Vous n'avez donné aucun mot de passe pour lire tout cela.
+#     Est-ce acceptable dans un annuaire d'entreprise ? (oui / non), et pourquoi ?
+lecture_anonyme_acceptable: ""
+pourquoi: ""

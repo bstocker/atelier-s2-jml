@@ -1,0 +1,26 @@
+matricule;prenom;nom;site;metier;manager;statut
+A00101;Claire;Moreau;SIEGE;directeur-financier;;present
+A00102;Paul;Garnier;SIEGE;responsable-comptable;A00101;present
+A00103;Inès;Lefort;SIEGE;tresorier;A00101;present
+A00104;Hugo;Marchand;SIEGE;comptable-fournisseurs;A00102;parti
+A00105;Sonia;Petit;SIEGE;tresorier;A00101;present
+A00106;Marc;Delattre;SIEGE;responsable-achats;;present
+A00107;Léa;Fontaine;SIEGE;acheteur;A00106;present
+A00108;Karim;Benali;SIEGE;acheteur;A00106;present
+A00109;Julie;Roussel;SIEGE;responsable-infrastructure;;present
+A00110;Thierry;Colin;SIEGE;admin-systeme;A00109;parti
+A00111;Nadia;Cherif;SIEGE;admin-systeme;A00109;present
+A00112;Bruno;Vasseur;SIEGE;responsable-applicatif;A00109;present
+A00201;Olivier;Prigent;ENT-05;responsable-entrepot;;present
+A00202;Fatou;Diallo;ENT-05;chef-equipe-entrepot;A00201;present
+A00203;Yann;Le Goff;ENT-09;chef-equipe-entrepot;A00301;present
+A00204;Mélanie;Dupuis;ENT-05;preparateur;A00202;present
+A00205;Sofiane;Haddad;ENT-05;preparateur;A00202;parti
+A00301;Hélène;Carpentier;ENT-09;responsable-entrepot;;present
+A00302;Denis;Robin;ENT-09;chef-equipe-entrepot;A00301;present
+A00303;Aïcha;Traoré;ENT-09;preparateur;A00302;present
+A00400;Élodie;Vernier;ENT-05;preparateur;A00202;present
+A00401;Camille;Moreau;SIEGE;acheteur;A00106;present
+A00402;Éloïse;N'Guyen-Petit;SIEGE;comptable-fournisseurs;A00102;present
+A00403;Mathis;Robin;ENT-09;preparateur;A00302;present
+A00404;Chloé;Moreau;ENT-05;preparateur;A00202;present

@@ -1,0 +1,35 @@
+# Solution de l'exercice 2
+dn: uid=evernier,ou=Personnes,dc=alcyon,dc=example
+changetype: add
+objectClass: inetOrgPerson
+objectClass: alcyonIdentite
+uid: evernier
+cn: Elodie Vernier
+givenName: Elodie
+sn: Vernier
+mail: evernier@alcyon.example
+employeeNumber: A00400
+employeeType: salarie
+title: preparateur
+departmentNumber: ENT-05
+manager: uid=fdiallo,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-M365,ou=Groupes,dc=alcyon,dc=example
+changetype: modify
+add: member
+member: uid=evernier,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-INTRANET,ou=Groupes,dc=alcyon,dc=example
+changetype: modify
+add: member
+member: uid=evernier,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-WMS,ou=Groupes,dc=alcyon,dc=example
+changetype: modify
+add: member
+member: uid=evernier,ou=Personnes,dc=alcyon,dc=example
+
+dn: cn=GRP-SITE-ENT05,ou=Groupes,dc=alcyon,dc=example
+changetype: modify
+add: member
+member: uid=evernier,ou=Personnes,dc=alcyon,dc=example

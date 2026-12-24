@@ -1,0 +1,20 @@
+{
+  "name": "Atelier S2 - Cycle de vie des identités",
+  "build": { "dockerfile": "Dockerfile", "context": ".." },
+  "hostRequirements": { "cpus": 2 },
+  "postStartCommand": "make annuaire",
+  "postAttachCommand": "clear && echo 'Bienvenue ! Commencez par lire README.md, puis tapez : make check'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["redhat.vscode-yaml", "ms-python.python", "bierner.markdown-mermaid"],
+      "settings": {
+        "files.autoSave": "afterDelay",
+        "[python]": { "editor.tabSize": 4 },
+        "[yaml]": { "editor.tabSize": 2 },
+        "python.analysis.extraPaths": ["outils", "travail"],
+        "workbench.startupEditor": "readme"
+      }
+    },
+    "codespaces": { "openFiles": ["README.md", "travail/ex1_exploration.yaml"] }
+  }
+}
