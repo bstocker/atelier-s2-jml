@@ -21,10 +21,12 @@ def mutation(annuaire, rh, matrice):
     attendus = droits_attendus(rh["metier"], rh["site"], matrice)
 
     # Étape 2. RETIRER d'abord les droits que le nouveau poste ne justifie plus.
-    #          Astuce : la différence de deux ensembles s'écrit  a - b
+    #          actuels - attendus = les groupes présents dans actuels mais pas dans attendus.
+    #          Exemple : {FACTURES, INTRANET} - {PAIEMENTS, INTRANET} = {FACTURES}
+    #          Parcourez ces groupes un par un avec une boucle for, et retirez chacun d'eux.
     a_completer("Étape 2 : retirer les anciens droits")
 
-    # Étape 3. AJOUTER ensuite les droits qui manquent.
+    # Étape 3. AJOUTER ensuite les droits qui manquent : la même boucle, dans l'autre sens.
     a_completer("Étape 3 : ajouter les nouveaux droits")
 
     # Étape 4. Mettre la fiche à jour : title, departmentNumber et manager.

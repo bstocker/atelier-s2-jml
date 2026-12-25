@@ -148,11 +148,28 @@ Fichier : `travail/ex4_mutation.py`
 Inès Lefort saisissait les factures fournisseurs, elle devient trésorière et lance les paiements. Que se passe-t-il
 si on lui ajoute ses nouveaux droits sans retirer les anciens ?
 
+Le script compare deux ensembles de groupes. Le signe `-` donne ce qui est dans le premier et **pas** dans le second.
+Pour Inès Lefort :
+
+| | Groupes |
+|---|---|
+| `actuels` : ce qu'elle a aujourd'hui | GRP-M365, GRP-INTRANET, GRP-SITE-SIEGE, GRP-SAP-FACTURES |
+| `attendus` : ce que prévoit la matrice pour son nouveau poste | GRP-M365, GRP-INTRANET, GRP-SITE-SIEGE, GRP-SAP-PAIEMENTS, GRP-BANQUE |
+| `actuels - attendus` : **à retirer** | GRP-SAP-FACTURES |
+| `attendus - actuels` : **à ajouter** | GRP-SAP-PAIEMENTS, GRP-BANQUE |
+
+Les groupes communs aux deux ensembles ne bougent pas.
+
 <details><summary>💡 Indices</summary>
 
 - Étape 1 : `if compte is None:` puis, en retrait, `raise ValueError(f"matricule {rh['matricule']} inconnu")`.
-- Étape 2 : les droits à retirer sont `actuels - attendus`. Bouclez dessus avec `annuaire.retirer_groupe(compte, groupe)`.
-- Étape 3 : les droits à ajouter sont `attendus - actuels`.
+- Étape 2 : parcourez les groupes à retirer un par un, avec une boucle `for`, et retirez chacun d'eux :
+
+  ```python
+      for groupe in actuels - attendus:
+          annuaire.retirer_groupe(compte, groupe)
+  ```
+- Étape 3 : c'est la même boucle en miroir, sur `attendus - actuels`, avec `annuaire.ajouter_groupe(compte, groupe)`.
 - Étape 4 : `annuaire.modifier(compte, {"title": rh["metier"], ...})`. Pour le responsable, cherchez son compte avec `annuaire.par_matricule(rh["manager"])` et prenez son `.dn`.
 </details>
 
