@@ -122,7 +122,7 @@ def ex1() -> Resultat:
     if rep != trop:
         r.err("Q4 : la liste n'est pas exacte. Groupes de kbenali, moins socle salarié, moins ligne « acheteur », moins site SIEGE.")
     if ensemble(d.get("prestataires_sans_date_fin")) != sans_fin:
-        r.err("Q5 : la liste n'est pas exacte. Utilisez le filtre (!(alcyonDateFin=*)) sur ou=Prestataires.")
+        r.err("Q5 : la liste n'est pas exacte. Sur ou=Prestataires, réunissez les deux conditions dans un seul filtre : \"(&(condition 1)(condition 2))\".")
     if ensemble(d.get("services_administrateurs")) != svc:
         r.err("Q6 : la liste n'est pas exacte. Lisez l'attribut member de cn=GRP-ADMIN-SERVEURS.")
     acc = d.get("lecture_anonyme_acceptable")  # « non » sans guillemets devient False en YAML

@@ -23,7 +23,13 @@ attribut_lien_rh: ""
 groupes_en_trop_kbenali: []
 
 # Q5. Quels comptes de la branche ou=Prestataires n'ont PAS de date de fin
-#     (attribut alcyonDateFin) ? Donnez leurs uid.
+#     (attribut alcyonDateFin) ? Donnez leurs uid, séparés par une virgule.
+#     Il faut deux conditions dans UN SEUL filtre, entre les mêmes guillemets :
+#         "(&(condition 1)(condition 2))"     & = ET, placé devant les conditions
+#         "(!(condition))"                    ! = NON
+#         "(attribut=*)"                      l'attribut est rempli
+#     Condition 1 : l'entrée a un uid. Condition 2 : elle n'a pas de alcyonDateFin.
+#     Un exemple complet est dans le README, « Combiner des conditions ».
 prestataires_sans_date_fin: []
 
 # Q6. Quels comptes de la branche ou=Services sont membres de GRP-ADMIN-SERVEURS ?

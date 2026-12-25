@@ -80,10 +80,27 @@ ldapsearch -x -LLL "(uid=cmoreau)" memberOf
 ldapsearch -x -LLL -b "ou=Prestataires,dc=alcyon,dc=example" "(uid=*)" uid
 ```
 
+**Combiner des conditions.** Une recherche accepte **un seul filtre**, entre guillemets. Tout ce qui suit le filtre
+est lu comme un nom d'attribut à afficher. Pour poser deux conditions, on les réunit donc dans le même filtre, avec
+l'opérateur placé **devant** :
+
+| Filtre | Se lit |
+|---|---|
+| `(title=acheteur)` | le métier est « acheteur » |
+| `(manager=*)` | l'attribut manager est rempli |
+| `(!(manager=*))` | l'attribut manager n'est **pas** rempli |
+| `(&(condition 1)(condition 2))` | condition 1 **ET** condition 2 |
+| `(\|(condition 1)(condition 2))` | condition 1 **OU** condition 2 |
+
+```bash
+# Exemple : les acheteurs ET rattachés au siège
+ldapsearch -x -LLL "(&(title=acheteur)(departmentNumber=SIEGE))" uid
+```
+
 <details><summary>💡 Indices</summary>
 
 - Compter au lieu de lire : ajoutez `| grep -c "^dn:"` à la fin de la commande.
-- « N'a pas d'attribut X » s'écrit `(!(X=*))`. Combinez avec un « et » : `(&(uid=*)(!(alcyonDateFin=*)))`.
+- Question 5 : le filtre complet est `"(&(uid=*)(!(alcyonDateFin=*)))"`, dans la branche `ou=Prestataires` (option `-b`). La condition `(uid=*)` écarte la branche elle-même, qui n'est pas un compte.
 - Les membres d'un groupe : `ldapsearch -x -LLL "(cn=GRP-ADMIN-SERVEURS)" member`.
 - `cn=admin` apparaît dans tous les groupes : un groupe LDAP standard (`groupOfNames`) ne peut pas être vide, on y met donc un membre technique. Ignorez-le.
 - Une valeur illisible après `::` est un texte accentué, encodé en base64. C'est normal.
