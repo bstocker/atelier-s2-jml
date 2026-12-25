@@ -192,8 +192,15 @@ Thierry Colin, administrateur des serveurs, a quitté Alcyon mardi. Trois étape
 <details><summary>💡 Indices</summary>
 
 - Verrouiller, retirer les groupes, dater, déplacer : quatre appels décrits en haut de `outils/annuaire.py`.
-- `compte.groupes` donne ses groupes actuels.
-- La date : `annuaire.modifier(compte, {"alcyonDateDesactivation": jour})`.
+- Ces fonctions attendent la variable `compte`, pas un identifiant écrit en dur comme `"tcolin"`. Le script doit servir pour tous les départs, et l'exercice 6 le réutilise.
+- Étape 1 : `annuaire.verrouiller(compte)`.
+- Étape 2 : `compte.groupes` contient **plusieurs** groupes, mais `retirer_groupe` n'en retire **qu'un seul à la fois**. Il faut donc une boucle, comme à l'exercice 4 :
+
+  ```python
+      for groupe in compte.groupes:
+          annuaire.retirer_groupe(compte, groupe)
+  ```
+- Étape 3 : la date s'écrit avec `annuaire.modifier(compte, {"alcyonDateDesactivation": jour})`. Déplacez le compte ensuite.
 - Le verrou s'appuie sur la politique de mots de passe du serveur : même avec le bon mot de passe, la connexion est refusée.
 </details>
 

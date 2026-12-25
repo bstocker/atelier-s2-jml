@@ -14,9 +14,11 @@ def desactiver(annuaire, compte, jour):
         return compte  # déjà fait : on peut relancer le script sans risque
 
     # Étape 1. Dans quel ordre ? Couper l'accès passe avant tout le reste.
+    #          Utilisez la variable compte, pas "tcolin" : le script sert pour tous les départs.
     annuaire.verrouiller(compte)
 
-    # Étape 2. Retirer TOUS les groupes du compte.
+    # Étape 2. Retirer TOUS les groupes du compte (compte.groupes).
+    #          retirer_groupe n'en retire qu'un seul à la fois : il faut une boucle for.
     for groupe in compte.groupes:
         annuaire.retirer_groupe(compte, groupe)
 
