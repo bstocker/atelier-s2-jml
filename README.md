@@ -109,7 +109,9 @@ ldapsearch -x -LLL "(&(title=acheteur)(departmentNumber=SIEGE))" uid
 ### Exercice 2 : créer un compte à la main
 Fichier : `travail/ex2_arrivee_manuelle.ldif`
 
-Élodie Vernier commence aujourd'hui à l'entrepôt 05. Complétez le fichier, puis envoyez-le à l'annuaire :
+Élodie Vernier commence aujourd'hui à l'entrepôt 05. Sa **fiche RH** est en haut du fichier : matricule, métier, site et
+responsable. Vous recopiez ces valeurs, vous n'en inventez aucune. Seul l'`uid` se construit, à partir du nom.
+Complétez le fichier, puis envoyez-le à l'annuaire :
 
 ```bash
 ldapmodify -x -D "cn=admin,dc=alcyon,dc=example" -w alcyon-demo -f travail/ex2_arrivee_manuelle.ldif

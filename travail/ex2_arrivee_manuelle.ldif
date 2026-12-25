@@ -2,7 +2,12 @@
 # Exercice 2 : créer un compte à la main (≈ 20 min)
 # ----------------------------------------------------------------------------
 # Élodie Vernier arrive aujourd'hui comme préparatrice à l'entrepôt ENT-05.
-#   matricule A00400 · métier preparateur · responsable Fatou Diallo (fdiallo)
+#
+#   FICHE TRANSMISE PAR LES RH (rien n'est à inventer)
+#     matricule    A00400
+#     métier       preparateur
+#     site         ENT-05
+#     responsable  Fatou Diallo, uid fdiallo
 #
 # 1. Remplacez les ... ci-dessous. L'uid suit la règle : initiale du prénom + nom,
 #    en minuscules et sans accent.
@@ -22,10 +27,13 @@ cn: Elodie Vernier
 givenName: Elodie
 sn: Vernier
 mail: ...@alcyon.example
+# employeeNumber : le matricule de la fiche RH. Il vient du SIRH, on ne le choisit jamais.
 employeeNumber: ...
 employeeType: salarie
+# title : le métier de la fiche RH, écrit exactement comme dans donnees/matrice-roles.yaml
 title: ...
 departmentNumber: ENT-05
+# manager : l'uid du responsable (fiche RH)
 manager: uid=...,ou=Personnes,dc=alcyon,dc=example
 
 # --- Opération 2 : un premier droit, la messagerie
