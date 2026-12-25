@@ -392,6 +392,11 @@ def executer(fn) -> Resultat:
     except SyntaxError as e:
         r.err(f"Erreur de syntaxe dans {Path(e.filename or '?').name}, ligne {e.lineno} : {e.msg}. "
               "Vérifiez les « : », les parenthèses et l'indentation (4 espaces).")
+    except KeyError as e:
+        ligne = next((f"{Path(t.filename).name}, ligne {t.lineno} : " for t in reversed(traceback.extract_tb(e.__traceback__))
+                      if Path(t.filename).parent == TRAVAIL), "")
+        r.err(f"{ligne}le nom {e} n'existe pas dans les données reçues. "
+              "Utilisez les noms de colonnes de l'exemple, en haut du fichier.")
     except Exception as e:  # une erreur dans le code de l'auditeur ne doit pas planter la vérification
         ligne = next((f"{Path(t.filename).name}, ligne {t.lineno} : " for t in reversed(traceback.extract_tb(e.__traceback__))
                       if Path(t.filename).parent == TRAVAIL), "")

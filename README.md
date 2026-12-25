@@ -137,7 +137,7 @@ les homonymes, la fiche, les droits. Quand `make check EX=3` est vert, lancez **
 
 - `rh` est un dictionnaire : `rh["matricule"]` donne `"A00401"`.
 - Étape 1 : `uid = base` puis `numero = 2`. Ensuite `while annuaire.par_uid(uid):`, et dans la boucle `uid = f"{base}{numero}"` et `numero += 1`.
-- Étape 2 : remplacez `a_completer("Étape 2 : le matricule")` par `rh["matricule"]`. Même idée pour les deux autres lignes.
+- Étape 2 : remplacez `a_completer("Étape 2 : le matricule")` par `rh["matricule"]`. Même idée pour les deux autres lignes, avec les colonnes `metier` et `site` : `title` et `departmentNumber` sont des noms de l'annuaire, ils n'existent pas dans l'export RH.
 - Étape 3 : `for groupe in droits_attendus(rh["metier"], rh["site"], matrice):` puis, en retrait, `annuaire.ajouter_groupe(compte, groupe)`.
 - En Python, ce qui est « dans » une boucle ou un `if` est décalé de 4 espaces.
 </details>

@@ -33,6 +33,9 @@ def arrivee(annuaire, rh, matrice):
     responsable = annuaire.par_matricule(rh["manager"])
 
     # Étape 2. Compléter la fiche : matricule, métier, site.
+    #          À gauche : le nom de l'attribut dans l'ANNUAIRE (title, departmentNumber...).
+    #          À droite : le nom de la colonne dans l'EXPORT RH, entre rh[" et "].
+    #          Les colonnes RH : matricule, prenom, nom, site, metier, manager, date_fin.
     fiche = {
         "cn": f"{rh['prenom']} {rh['nom']}",
         "givenName": rh["prenom"],
