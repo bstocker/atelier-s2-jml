@@ -2,6 +2,7 @@
 
 Un prestataire n'est pas dans le SIRH : personne ne préviendra de son départ. La demande vient
 du contrat, avec deux garde-fous obligatoires : un SPONSOR interne et une DATE DE FIN.
+Le code des deux étapes est donné dans les indices du README : l'important ici est le processus.
 
     demande = {"reference": "P-0021", "prenom": "Amina", "nom": "Sorel", "societe": "Orbis Infogérance",
                "mission": "infogerance-serveurs", "sponsor": "A00109", "date_fin": "2027-06-30"}

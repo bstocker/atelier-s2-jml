@@ -207,15 +207,50 @@ Thierry Colin, administrateur des serveurs, a quitté Alcyon mardi. Trois étape
 ### Exercice 6 : le cas du prestataire
 Fichier : `travail/ex6_prestataire.py`
 
-Le SIRH ne connaît pas les prestataires. Deux garde-fous les remplacent : un **sponsor** interne et une **date de fin**.
-Votre script refuse les demandes incomplètes, puis fait expirer les missions terminées.
+Le SIRH ne connaît pas les prestataires : personne ne préviendra de leur départ. Deux garde-fous le remplacent, un
+**sponsor** interne et une **date de fin**. Ici, la technique est acquise : le code est donné dans les indices.
+Concentrez-vous sur le **processus** que le script fait respecter.
 
-<details><summary>💡 Indices</summary>
+| Moment | Règle | Pourquoi |
+|---|---|---|
+| Demande | Un sponsor interne, encore présent | Quelqu'un répond du prestataire et signale son départ |
+| Demande | Une date de fin obligatoire | Sans elle, le compte survit à la mission |
+| Demande | Une date de fin à moins d'un an | La mission se renouvelle par une décision, pas par oubli |
+| Chaque nuit | Mission terminée : compte désactivé | Personne n'a besoin d'y penser |
+| Chaque nuit | Pas de date de fin : compte signalé, pas coupé | Un humain décide avec le métier |
 
-- Étape 1 : trois blocs `if ... : raise ValueError("...")`. Sponsor : `if sponsor is None or not sponsor.actif:`.
-- Date absente : `if not demande["date_fin"]:`. Date trop lointaine : comparez avec `date_max`.
-- Étape 2 : `if not fin:` → `sans_date.append(compte.uid)`. Puis `elif fin < jour:` → `desactiver(annuaire, compte, jour)` et `desactives.append(compte.uid)`.
+1. Ouvrez `donnees/demandes-prestataires.csv`. Parmi les cinq demandes, lesquelles acceptez-vous ? Pour quel motif refusez-vous les autres ? Attention, un sponsor peut avoir quitté Alcyon : cherchez son matricule dans `donnees/mouvements-rh.csv`.
+2. Complétez le script avec le code des indices. Reliez chaque `if` à une règle du tableau.
+3. Lancez `make check EX=6`, qui vérifie que votre script applique ces règles.
+
+<details><summary>💡 Indices : le code des deux étapes</summary>
+
+Remplacez chaque ligne `a_completer(...)` par le bloc correspondant, en gardant le décalage à gauche.
+
+- Étape 1, les trois refus :
+
+```python
+    if sponsor is None or not sponsor.actif:
+        raise ValueError("sponsor interne absent ou parti")
+    if not demande["date_fin"]:
+        raise ValueError("date de fin obligatoire")
+    if demande["date_fin"] > date_max:
+        raise ValueError("date de fin à plus d'un an")
+```
+
+- Étape 2, le tri de chaque nuit :
+
+```python
+        if not fin:
+            sans_date.append(compte.uid)
+        elif fin < jour:
+            desactiver(annuaire, compte, jour)
+            desactives.append(compte.uid)
+```
+
+- `fin < jour` et non `fin <= jour` : le dernier jour de mission est encore travaillé.
 - Pourquoi ne pas couper les comptes sans date ? `ext-caissio` dépanne les caisses de 2 850 magasins : on traite avec le métier, vite, mais pas en aveugle.
+- L'exercice 6 réutilise vos fonctions des exercices 3 et 5 : terminez-les d'abord, ou lancez `make rattrapage EX=5`.
 </details>
 
 ### Exercice 7 : le processus JML et les identités en magasin
