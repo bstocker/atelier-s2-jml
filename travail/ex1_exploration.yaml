@@ -16,8 +16,10 @@ metier_ncherif: ""
 #     (il ne change jamais, même si la personne change de nom ou de métier)
 attribut_lien_rh: ""
 
-# Q4. À quels groupes appartient kbenali ? Comparez avec la ligne « acheteur »
-#     de donnees/matrice-roles.yaml : quels groupes sont EN TROP ?
+# Q4. Quels groupes kbenali possède-t-il EN TROP par rapport à son métier ?
+#     Méthode : listez ses groupes, puis comparez avec la ligne « acheteur » de
+#     donnees/matrice-roles.yaml. Le socle « salarie » et le site SIEGE sont normaux.
+#     Séparez les groupes par une virgule : [GROUPE-1, GROUPE-2]
 groupes_en_trop_kbenali: []
 
 # Q5. Quels comptes de la branche ou=Prestataires n'ont PAS de date de fin
