@@ -170,7 +170,18 @@ Les groupes communs aux deux ensembles ne bougent pas.
           annuaire.retirer_groupe(compte, groupe)
   ```
 - Étape 3 : c'est la même boucle en miroir, sur `attendus - actuels`, avec `annuaire.ajouter_groupe(compte, groupe)`.
-- Étape 4 : `annuaire.modifier(compte, {"title": rh["metier"], ...})`. Pour le responsable, cherchez son compte avec `annuaire.par_matricule(rh["manager"])` et prenez son `.dn`.
+- Étape 4 : procédez en deux temps. D'abord, retrouvez le compte du responsable : l'export RH donne son matricule, l'annuaire attend son `dn`. Ensuite, modifiez les trois attributs en un seul appel. Remplacez les `...` :
+
+  ```python
+      responsable = annuaire.par_matricule(rh["..."])
+      annuaire.modifier(compte, {
+          "title": rh["..."],
+          "departmentNumber": rh["..."],
+          "manager": responsable.dn,
+      })
+  ```
+
+  À gauche, l'attribut de l'annuaire. À droite, la colonne de l'export RH : `metier`, `site` ou `manager`.
 </details>
 
 ### Exercice 5 : automatiser le départ

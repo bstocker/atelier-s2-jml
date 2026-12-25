@@ -33,7 +33,9 @@ def mutation(annuaire, rh, matrice):
         annuaire.ajouter_groupe(compte, groupe)
 
     # Étape 4. Mettre la fiche à jour : title, departmentNumber et manager.
-    #          manager attend le dn du responsable, comme dans l'exercice 3.
+    #          a) Retrouver le compte du responsable à partir de son matricule, rh["manager"].
+    #          b) Appeler annuaire.modifier(compte, {"attribut": valeur, ...}) avec les trois attributs.
+    #             manager attend le dn du responsable (responsable.dn), pas son matricule.
     responsable = annuaire.par_matricule(rh["manager"])
     annuaire.modifier(compte, {
         "title": rh["metier"],
